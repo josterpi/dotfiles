@@ -19,6 +19,8 @@ USAGE
 }
 log()  { printf '==> %s\n' "$*"; }
 warn() { printf 'warning: %s\n' "$*" >&2; }
+notes=()
+note() { notes+=("$*"); }   # shown under "Next steps" at the end
 die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
@@ -97,7 +99,7 @@ if want git; then
     if [[ -n $email ]]; then
       git config --file "$local_cfg" user.email "$email"
     else
-      warn "no git email set; run: git config --file ~/.gitconfig.local user.email you@example.com"
+      note "Set a git email for this machine: git config --file ~/.gitconfig.local user.email you@example.com"
     fi
   fi
 fi
@@ -127,14 +129,18 @@ for c in "${components[@]}"; do
       else git clone https://github.com/josterpi/emacs.d.git "$HOME/.emacs.d"; fi ;;
     nvim)
       if nvim_ok; then link nvim
-      else warn "skipping nvim: this config needs neovim 0.12 or newer"; fi ;;
+      else note "Neovim config was skipped (needs neovim 0.12+). To install both: $DOTFILES/install.sh nvim"; fi ;;
     zsh)
       [[ -e $PROMPT_DIR ]] || git clone https://github.com/agkozak/agkozak-zsh-prompt "$PROMPT_DIR"
       link zsh
       if [[ "$(getent passwd "$(id -un)" | cut -d: -f7)" != */zsh ]]; then
-        log "To make zsh your login shell: chsh -s $(command -v zsh || echo /usr/bin/zsh)"
+        note "Make zsh your login shell: chsh -s $(command -v zsh || echo /usr/bin/zsh)"
       fi ;;
     *) link "$c" ;;
   esac
 done
 log "Done"
+if (( ${#notes[@]} )); then
+  printf '\nNext steps:\n'
+  printf '  - %s\n' "${notes[@]}"
+fi

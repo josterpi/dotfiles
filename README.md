@@ -19,6 +19,17 @@ then a prompt.
 Without a terminal (e.g. from Ansible) apt needs passwordless sudo. Otherwise
 install the packages separately and pass `--no-packages`.
 
+The installer ends with a "Next steps" list of anything left to do by hand, such
+as `chsh` or installing neovim.
+
+## Updating
+
+    git -C ~/dotfiles pull      # enough for edits to existing files
+    ~/dotfiles/install.sh       # also needed if files were added or removed
+
+If in doubt, do both. Then reload whatever is running: `exec zsh`,
+`tmux source ~/.tmux.conf`, or restart neovim.
+
 ## Machine-specific settings
 
 These are not in git:
