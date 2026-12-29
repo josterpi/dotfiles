@@ -1,0 +1,4 @@
+#incremental search with up and down
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+# Old behaviour still available with Ctrl+P and Ctrl+N

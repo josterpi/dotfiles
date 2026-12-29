@@ -1,0 +1,12 @@
+[user]
+	name = Jeremy Osterhouse
+	# Email is per machine, in ~/.gitconfig.local. Refuse to commit without
+	# one rather than guessing user@hostname.
+	useConfigOnly = true
+[pull]
+	rebase = true
+[init]
+	defaultBranch = main
+# Keep last, so local settings win.
+[include]
+	path = ~/.gitconfig.local
