@@ -53,7 +53,7 @@ alias grep='grep --color=auto'
 bindkey "${terminfo[kcuu1]}" history-search-backward
 bindkey "${terminfo[kcud1]}" history-search-forward
 
-# Plugins (installed by install.sh); skip any this machine doesn't have.
+# Plugins (installed by Ansible, see README); skip any this machine doesn't have.
 for plugin in \
   /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
   /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \

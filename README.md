@@ -1,34 +1,26 @@
 # dotfiles
 
-Config for zsh, tmux, readline, git and neovim on Ubuntu, symlinked into `$HOME`
-with [GNU Stow](https://www.gnu.org/software/stow/). Emacs config lives in
-[its own repo](https://github.com/josterpi/emacs.d); the installer clones it.
+Config for zsh, tmux, readline, git and neovim on Ubuntu. This repo is only the
+files. The `dotfiles` role in my infra repo (private) installs the programs, clones
+this to `~/dotfiles`, and links each file into `$HOME`. Emacs config lives in
+[its own repo](https://github.com/josterpi/emacs.d).
 
-## Install
+## Without Ansible
+
+The layout works with [GNU Stow](https://www.gnu.org/software/stow/):
 
     git clone https://github.com/josterpi/dotfiles.git ~/dotfiles
-    ~/dotfiles/install.sh                 # everything
-    ~/dotfiles/install.sh zsh tmux git    # just some of it
+    sudo apt install stow zsh tmux
+    stow --no-folding --dir ~/dotfiles --target ~ zsh tmux readline git
 
-It is safe to re-run. Files it would replace are moved to `~/.dotfiles-backup/`.
-Neovim comes from the neovim unstable PPA if Ubuntu's version is older than 0.12.
-
-The git email is taken from `$GIT_EMAIL`, then any existing global git config,
-then a prompt.
-
-Without a terminal (e.g. from Ansible) apt needs passwordless sudo. Otherwise
-install the packages separately and pass `--no-packages`.
-
-The installer ends with a "Next steps" list of anything left to do by hand, such
-as `chsh` or installing neovim.
+Neovim needs 0.12 or later: `sudo snap install nvim --classic`, then stow `nvim` too.
 
 ## Updating
 
-    git -C ~/dotfiles pull      # enough for edits to existing files
-    ~/dotfiles/install.sh       # also needed if files were added or removed
+    git -C ~/dotfiles pull
 
-If in doubt, do both. Then reload whatever is running: `exec zsh`,
-`tmux source ~/.tmux.conf`, or restart neovim.
+Then reload whatever is running: `exec zsh`, `tmux source ~/.tmux.conf`, or restart
+neovim.
 
 ## Machine-specific settings
 
@@ -42,5 +34,5 @@ These are not in git:
 
 ## Adding a config
 
-Put it at `<component>/<path relative to $HOME>`, add the component to `ALL` in
-`install.sh`, and re-run the installer.
+Put it at `<component>/<path relative to $HOME>`, then add it to the list in the
+infra repo's `roles/dotfiles/tasks/main.yml` and run the playbook.
