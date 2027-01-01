@@ -3,6 +3,7 @@ export PATH="$HOME/.local/bin:$PATH"
 if (( $+commands[nvim] )); then
   export EDITOR="nvim"
   alias vim="nvim"
+  alias vi="nvim"
 else
   export EDITOR="vim"
 fi
